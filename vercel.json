@@ -1,0 +1,11 @@
+{
+"buildCommand": "npm run build:demo",
+"outputDirectory": "dist/public",
+"framework": "vite",
+"rewrites": [
+{
+"source": "/((?!assets/).*)",
+"destination": "/index.html"
+}
+]
+}

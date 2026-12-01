@@ -1,3 +1,4 @@
+import "./demo/fetchShim"; // 面試示範版：攔截 /api fetch（非示範模式不動作）
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -31,6 +32,7 @@ import { EmptyState } from "./components/ui";
 import { Icon } from "./components/Icon";
 import { buildCrashReport, isChunkLoadError, type CrashReport } from "./lib/crashReport";
 import "./posthog";
+import { DemoBanner } from "./components/DemoBanner";
 
 // 先安裝桌面橋接，讓第一個 React render 就能辨識「Aios 桌面版」與已安裝剪輯軟體。
 bootstrapTauriDesktop();
@@ -138,6 +140,7 @@ function Root() {
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ErrorBoundary>
+      <DemoBanner />
       <Root />
     </ErrorBoundary>
   </React.StrictMode>,

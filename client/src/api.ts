@@ -2,6 +2,7 @@ import { createTRPCReact } from "@trpc/react-query";
 import { httpBatchLink, httpLink, splitLink } from "@trpc/client";
 import superjson from "superjson";
 import type { AppRouter } from "../../server/routers";
+import { demoLink } from "./demo/demoLink";
 
 export const trpc = createTRPCReact<AppRouter>();
 
@@ -114,6 +115,10 @@ export async function fetchWithStoryTimeout(
 }
 
 export function createTrpcClient() {
+  // 面試示範版：不呼叫後端，全部走假資料（見 client/src/demo/）
+  if (import.meta.env.VITE_DEMO_MODE === "1") {
+    return trpc.createClient({ links: [demoLink] });
+  }
   const url = "/api/trpc";
   return trpc.createClient({
     links: [

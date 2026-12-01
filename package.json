@@ -58,7 +58,8 @@
     "desktop:test": "cargo test --manifest-path src-tauri/Cargo.toml",
     "desktop:dev": "npx --yes @tauri-apps/cli@2 dev",
     "desktop:build": "npx --yes @tauri-apps/cli@2 build",
-    "icons:add": "node scripts/add-icon.mjs"
+    "icons:add": "node scripts/add-icon.mjs",
+    "build:demo": "VITE_DEMO_MODE=1 vite build"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",
